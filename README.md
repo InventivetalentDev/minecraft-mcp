@@ -54,7 +54,7 @@ The Minecraft side (plugin / mod) runs a local **WebSocket server**. The Node.js
 | Node.js | ≥ 20 |
 | tsx | any (`npm install -g tsx`) |
 | Java | 21 (Paper plugin) / 25 (Fabric mod – MC 26.1.2 ships Java 25 bytecode) |
-| Gradle | 8.8+ for the Paper plugin wrapper. The Fabric mod has its own checked-in wrapper pinned to 9.4. |
+| Gradle | No install needed. Both projects have a checked-in wrapper pinned to 9.4, which needs Java 17+ to run. |
 
 ### 1. Install Node packages
 
@@ -66,8 +66,7 @@ npm install
 
 ```bash
 cd minecraft/paper-plugin
-gradle wrapper --gradle-version 8.8   # once only
-./gradlew shadowJar
+./gradlew shadowJar   # uses the bundled wrapper (Gradle 9.4)
 # Output: build/libs/minecraft-mcp-paper-0.1.0.jar
 ```
 
